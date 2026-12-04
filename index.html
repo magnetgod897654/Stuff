@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101522" />
+  <title>AssetFlow — Roblox Asset Manager</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">A</span><span>AssetFlow</span></a>
+      <span class="status"><i></i> Roblox Open Cloud</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">CREATOR WORKSPACE</p>
+      <h1>Manage your Roblox assets.</h1>
+      <p class="subheading">Create a new model asset or replace the contents of an existing one.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">UPLOAD CONFIGURATION</p><h2>Asset operation</h2></div>
+        <span class="secure-label">Private key handling</span>
+      </div>
+
+      <label class="field-label" for="apiKey">Roblox Open Cloud API key</label>
+      <div class="key-wrap"><input id="apiKey" type="password" placeholder="Paste your API key" autocomplete="off" /><button id="toggleKey" class="icon-button" type="button" aria-label="Show API key">Show</button></div>
+      <p class="hint">Your key is sent to this server only when you submit an upload. It is not saved in your browser or written to a file. The server also saves the completed Roblox asset ID to Firebase at /mmid.</p>
+
+      <div class="mode-grid" role="group" aria-label="Asset operation">
+        <button class="mode-card selected" data-mode="create" type="button"><span class="mode-icon">＋</span><strong>Create new asset</strong><small>Upload a model as a new Roblox asset.</small></button>
+        <button class="mode-card" data-mode="update" type="button"><span class="mode-icon">↻</span><strong>Rewrite existing asset</strong><small>Replace the content of a model asset.</small></button>
+      </div>
+
+      <form id="uploadForm">
+        <div id="createFields">
+          <div class="two-col">
+            <div><label class="field-label" for="displayName">Asset name</label><input id="displayName" name="displayName" maxlength="50" placeholder="My Model" required /></div>
+            <div><label class="field-label" for="creatorId">Creator user ID</label><input id="creatorId" name="creatorId" inputmode="numeric" placeholder="Your Roblox user ID" required /></div>
+          </div>
+          <label class="field-label" for="description">Description <span class="optional">(optional)</span></label>
+          <textarea id="description" name="description" rows="3" maxlength="1000" placeholder="Describe your model..."></textarea>
+        </div>
+
+        <div id="updateFields" hidden>
+          <label class="field-label" for="assetId">Existing model asset ID</label>
+          <input id="assetId" name="assetId" inputmode="numeric" placeholder="Enter the asset ID to update" />
+          <p class="hint">The API key must have permission to update this asset. Roblox currently supports FBX files only for replacing existing model content. After the operation succeeds, AssetFlow writes the asset ID to Firebase at /mmid.</p>
+        </div>
+
+        <label class="field-label" for="assetFile">Model file</label>
+        <label class="dropzone" for="assetFile"><span class="upload-symbol">↑</span><strong id="fileTitle">Choose a model file</strong><span id="fileMeta">New asset: FBX, GLTF, GLB, RBXM, or RBXMX · replacement: FBX only · successful uploads update Firebase /mmid</span><input id="assetFile" type="file" accept=".fbx,.glb,.gltf,.rbxm,.rbxmx" required /></label>
+
+        <button class="submit-button" id="submitButton" type="submit">Upload asset <span>→</span></button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <footer><span>AssetFlow</span><span>Keep your API key private. Never commit it to GitHub.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

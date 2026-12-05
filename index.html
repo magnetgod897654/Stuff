@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AssetFlow — Roblox Permissions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">A</span><span>AssetFlow</span></a>
+      <span class="top-tag">ROBLOX CREATOR TOOLS</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> ASSET PERMISSIONS MANAGER</div>
+      <h1>Connect your assets.<br><span>Power your experience.</span></h1>
+      <p class="hero-copy">Find the audio and animation assets in a Roblox user's inventory, then grant a selected experience permission to use them.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <div class="step">01 / CONFIGURATION</div>
+          <h2>Connect Roblox</h2>
+        </div>
+        <span class="secure"><span>●</span> KEY SENT TO SERVER ONLY</span>
+      </div>
+
+      <div class="field">
+        <label for="apiKey">Roblox Open Cloud API key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key">
+        <small>Key is used only for these requests and is not saved by this website.</small>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="userId">Asset owner's User ID</label>
+          <input id="userId" inputmode="numeric" placeholder="e.g. 123456789">
+        </div>
+        <div class="field">
+          <label for="universeId">Experience Universe ID</label>
+          <input id="universeId" inputmode="numeric" placeholder="e.g. 987654321">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="scanBtn" class="button secondary">Scan inventory</button>
+        <button id="grantBtn" class="button primary" disabled>Grant permissions <span>↗</span></button>
+      </div>
+      <p class="hint">Use the experience's <b>Universe ID</b>, not its Place ID. The API key must have <b>user.inventory-item:read</b> and <b>asset-permissions:write</b> permissions, and access to the relevant user and experience.</p>
+    </section>
+
+    <section id="results" class="panel results hidden">
+      <div class="panel-heading">
+        <div>
+          <div class="step">02 / INVENTORY RESULTS</div>
+          <h2>Scan summary</h2>
+        </div>
+        <span id="scanStatus" class="status">NOT SCANNED</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>Total matching assets</span><strong id="totalCount">0</strong></div>
+        <div class="stat"><span>Audio</span><strong id="audioCount">0</strong></div>
+        <div class="stat"><span>Animations</span><strong id="animationCount">0</strong></div>
+      </div>
+      <div class="asset-preview">
+        <div class="preview-title">ASSET PREVIEW <span id="previewCount">0 ITEMS</span></div>
+        <div id="assetList" class="asset-list"></div>
+      </div>
+      <div id="grantResult" class="grant-result hidden"></div>
+    </section>
+
+    <footer>
+      <span>ASSETFLOW <span class="muted">/</span> COMMUNITY TOOL</span>
+      <span>Requests are processed by your own server.</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

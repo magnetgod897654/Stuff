@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a18">
+  <meta name="description" content="Pokémon: Bronze Empire creator console">
+  <title>Bronze Empire | Creator Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <img class="login-logo" src="/bronze-empire-logo.png" alt="Bronze Empire logo">
+      <p class="eyebrow">POKÉMON : BRONZE EMPIRE</p>
+      <h1>Creator <em>Console</em></h1>
+      <p class="muted">Sign in to manage your experience's asset permissions.</p>
+      <form id="loginForm">
+        <label for="password">Dashboard password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="btn btn-primary full" type="submit">Enter dashboard <span>↗</span></button>
+      </form>
+      <p id="loginError" class="error-text" role="alert"></p>
+      <p class="tiny muted">Private developer workspace · API credentials stay server-side</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Bronze Empire home">
+        <img src="/bronze-empire-logo.png" alt="" class="sidebar-logo">
+        <div><strong>BRONZE EMPIRE</strong><span>CREATOR CONSOLE</span></div>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-panel="overview"><span>◈</span> Overview</button>
+      <button class="nav-item" data-panel="permissions"><span>◇</span> Asset permissions</button>
+      <button class="nav-item" data-panel="activity"><span>◷</span> Activity log</button>
+      <div class="side-bottom">
+        <div class="sidebar-note"><span class="status-dot"></span><div><strong>Console ready</strong><small>Private session</small></div></div>
+        <button id="logoutBtn" class="nav-item logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">BRONZE EMPIRE <span>/</span> <b id="crumb">OVERVIEW</b></div>
+        <div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><div class="avatar">BE</div></div>
+      </header>
+
+      <section id="overviewPanel" class="panel">
+        <div class="hero">
+          <img class="hero-image" src="/bronze-empire-banner.jpeg" alt="Bronze Empire cosmic Deoxys banner">
+          <div class="hero-overlay"></div>
+          <div class="hero-copy">
+            <p class="eyebrow gold">THE RORIA REGION · DEVELOPER ACCESS</p>
+            <h1>Build your empire.<br><em>Manage every asset.</em></h1>
+            <p>One place to review and grant eligible Roblox assets to your Bronze Empire experience.</p>
+            <button class="btn btn-primary" data-go="permissions">Manage permissions <span>↗</span></button>
+          </div>
+          <div class="hero-tag">YOUR ADVENTURE<br><b>BEGINS HERE</b></div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">CONTROL CENTER</p><h2>Workspace overview</h2></div>
+          <span class="date-chip">ASSET ACCESS MANAGER</span>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">⌘</span><small>API CONNECTION</small><strong id="apiStatus">Checking…</strong><span class="stat-foot">Open Cloud credentials</span></article>
+          <article class="stat-card"><span class="stat-icon">◇</span><small>SESSION</small><strong>Authenticated</strong><span class="stat-foot">Private dashboard access</span></article>
+          <article class="stat-card"><span class="stat-icon">▤</span><small>THIS SESSION</small><strong id="sessionGranted">0</strong><span class="stat-foot">Assets granted in this session</span></article>
+        </div>
+        <div class="info-grid">
+          <article class="content-card">
+            <p class="eyebrow">QUICK ACTION</p><h3>Grant experience access</h3>
+            <p class="muted">Add asset IDs and the target Universe ID to grant eligible assets permission to be used by your experience.</p>
+            <button class="btn btn-dark" data-go="permissions">Open permission manager <span>→</span></button>
+          </article>
+          <article class="content-card feature-card">
+            <img src="/bronze-empire-feature.jpeg" alt="Bronze Empire feature artwork">
+            <div><p class="eyebrow">BRONZE EMPIRE</p><h3>Roria awaits.</h3><p class="muted">Your project, your tools, your adventure.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="permissionsPanel" class="panel hidden">
+        <div class="page-heading"><p class="eyebrow">ROBLOX OPEN CLOUD</p><h1>Asset <em>permissions</em></h1><p class="muted">Grant the selected experience permission to use asset IDs that your API key is authorized to manage.</p></div>
+        <div class="notice"><b>Before you begin</b><span>This tool does not discover every asset owned by an account. Supply asset IDs you are authorized to manage. Roblox enforces the API key's permissions and asset ownership rules.</span></div>
+        <section class="content-card key-manager">
+          <div class="key-manager-head">
+            <div><p class="eyebrow">EXPERIENCE CREDENTIALS</p><h3>API key vault</h3>
+              <p class="muted">Store up to five Roblox Open Cloud API keys for this Universe. Keys are encrypted on the server and never sent back to the browser.</p>
+            </div>
+            <span id="keyCount" class="date-chip">0 / 5 KEYS</span>
+          </div>
+          <div id="keySlots" class="key-slots">
+            <div class="field"><label for="apiKey1">API key 1</label><input id="apiKey1" type="password" autocomplete="off" placeholder="Paste API key"></div>
+          </div>
+          <div class="form-actions">
+            <button id="addKeyBtn" class="btn btn-dark" type="button">+ Add key slot</button>
+            <button id="saveKeysBtn" class="btn btn-dark" type="button">Save API keys</button>
+            <span id="keyStatus" class="muted tiny" aria-live="polite">Enter a Universe ID above to load its keys.</span>
+          </div>
+        </section>
+        <form id="grantForm" class="content-card form-card">
+          <div class="field"><label for="universeId">Target Universe ID</label><input id="universeId" inputmode="numeric" placeholder="e.g. 1234567890" required><small>Use the Universe ID, not a Place ID. Its saved API keys are used for permission requests.</small></div>
+          <div class="field"><label for="assetIds">Asset IDs</label><textarea id="assetIds" rows="8" placeholder="One asset ID per line, or comma-separated&#10;123456789&#10;987654321" required></textarea><small>Audio, animation, and other supported asset types can be included where Roblox's permission API supports them.</small></div>
+          <label class="check-row"><input id="grantDependencies" type="checkbox"><span>Also grant eligible dependencies</span></label>
+          <div class="form-actions"><button id="grantBtn" class="btn btn-primary" type="submit">Grant permissions <span>↗</span></button><span id="grantStatus" class="muted tiny" aria-live="polite"></span></div>
+        </form>
+        <div id="resultCard" class="content-card hidden" aria-live="polite">
+          <div class="result-head"><div><p class="eyebrow">LATEST RUN</p><h3 id="resultTitle">Results</h3></div><span id="resultBadge" class="result-badge"></span></div>
+          <div class="result-stats"><div><small>REQUESTED</small><b id="requestedCount">0</b></div><div><small>GRANTED</small><b id="grantedCount">0</b></div><div><small>FAILED</small><b id="failedCount">0</b></div></div>
+          <div id="errorList" class="error-list"></div>
+        </div>
+      </section>
+
+      <section id="activityPanel" class="panel hidden">
+        <div class="page-heading"><p class="eyebrow">SESSION HISTORY</p><h1>Activity <em>log</em></h1><p class="muted">Recent permission runs from this browser session.</p></div>
+        <div class="content-card"><div class="table-wrap"><table><thead><tr><th>TIME</th><th>UNIVERSE</th><th>REQUESTED</th><th>GRANTED</th><th>FAILED</th></tr></thead><tbody id="activityRows"><tr><td colspan="5" class="empty">No activity yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <footer class="footer"><span>POKÉMON : BRONZE EMPIRE</span><span>CREATOR CONSOLE · PRIVATE ACCESS</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
